@@ -8,9 +8,10 @@ from gooey import Gooey, GooeyParser
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.plqy import compute_plqy, remove_stray_light
-from src.plotting import generate_plqy_figure
-from src.utils import (
+from plqy import compute_plqy, remove_stray_light
+from plotting import generate_plqy_figure
+from batch import SampleProcessingError
+from utils import (
     combine_short_long_spectra,
     load_and_interpolate_calibration,
     load_spectrum_file,
@@ -233,8 +234,8 @@ def main():
     if args.cal_path:
         cal = load_and_interpolate_calibration(args.cal_path, wavelengths)
     else:
-        logger.warning("No calibration file supplied. Using uncalibrated counts.")
-        cal = np.ones_like(wavelengths)
+        logger.warning("No calibration file supplied.")
+        raise SampleProcessingError(f"Calibration file missing: {args.cal_path}")
 
     spec_in = counts_in * cal
     spec_out = counts_out * cal

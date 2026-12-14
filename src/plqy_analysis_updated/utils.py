@@ -222,8 +222,9 @@ def load_and_interpolate_calibration(
     """
     path = Path(cal_file_path)
     if not path.exists():
-        logger.warning("Calibration file %s not found. Proceeding with uncalibrated counts (1.0).", path)
-        return np.ones_like(target_wavelengths)
+        logger.warning("Calibration file %s not found.", path)
+        raise FileNotFoundError(f"Calibration file not found: {path}")
+        # return np.ones_like(target_wavelengths)
 
     skip_rows = find_data_start_row(path)
     data = np.loadtxt(path, skiprows=skip_rows)

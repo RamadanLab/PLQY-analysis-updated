@@ -7,9 +7,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from src.plqy import compute_plqy, remove_stray_light
-from src.plotting import generate_plqy_figure
-from src.utils import (
+from plqy import compute_plqy, remove_stray_light
+from plotting import generate_plqy_figure
+from utils import (
     combine_short_long_spectra,
     load_and_interpolate_calibration,
     load_spectrum_file,
