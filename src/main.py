@@ -8,9 +8,9 @@ from gooey import Gooey, GooeyParser
 import matplotlib.pyplot as plt
 import numpy as np
 
-from plqy import compute_plqy, remove_stray_light
-from plotting import generate_plqy_figure
-from utils import (
+from src.plqy import compute_plqy, remove_stray_light
+from src.plotting import generate_plqy_figure
+from src.utils import (
     combine_short_long_spectra,
     load_and_interpolate_calibration,
     load_spectrum_file,
@@ -165,7 +165,7 @@ def main():
         out_path = work_dir / re.sub(r"_spot\d+", "", short_name).replace("in.txt", "out.txt")
         logger.warning("Using generic out measurement: %s", out_path)
 
-    # File naming
+    
     if args.common:
         bckg_path = work_dir / "bckg.txt"
         empty_path = work_dir / "empty.txt"

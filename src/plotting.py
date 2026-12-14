@@ -4,7 +4,7 @@ import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 import numpy as np
 
-from plqy import PLQYResult
+from src.plqy import PLQYResult
 
 
 def generate_plqy_figure(

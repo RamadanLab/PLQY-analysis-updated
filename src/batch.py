@@ -7,9 +7,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from plqy import compute_plqy, remove_stray_light
-from plotting import generate_plqy_figure
-from utils import (
+from src.plqy import compute_plqy, remove_stray_light
+from src.plotting import generate_plqy_figure
+from src.utils import (
     combine_short_long_spectra,
     load_and_interpolate_calibration,
     load_spectrum_file,
@@ -213,8 +213,8 @@ def process_single_sample(short_in_path: Path, args) -> dict:
     if args.cal_path and Path(args.cal_path).exists():
         cal = load_and_interpolate_calibration(args.cal_path, wavelengths)
     else:
-        logger.warning("No calibration file supplied/found. Using uncalibrated counts.")
-        cal = np.ones_like(wavelengths)
+        logger.warning("No calibration file supplied/found.")
+        raise SampleProcessingError(f"Calibration file missing: {args.cal_path}")
 
     spec_in = counts_in * cal
     spec_out = counts_out * cal
