@@ -30,7 +30,7 @@ You will need <CODE>python >= 3.11</CODE> and <CODE>uv</CODE> which can be insta
 Run the following:
   
   ```
-  uv run main.py
+  uv run src/plqy_analysis_updated/main.py
   ```
   A gui will pop up to input data files. Note that the default path to the calibration file assumes that the file is in the same folder as the code (as it will be when you clone the repo). If you wish to use a different path, or if you move the calibration file, you will need to select the file using the 'browse' widget.
 
@@ -57,7 +57,7 @@ The only exceptions to this are that when searching for <CODE>_out</CODE> files,
 <BR> To run the code, use (inputting your own arguments as required):
   
   ```
-  uv run batch.py --directory path\to\your\folder --short_time 100 --long_time 5000
+  uv run src/plqy_analysis_updated/batch.py -dir path\to\your\folder --short_time 100 --long_time 5000
   ```
 
 Change any of the arguments in a similar way, e.g: <CODE>--pl_range 500 650</CODE>. Note that if there is a space in you folder path (e.g. <CODE>G:\My Drive\ </CODE> you will need to enclose the path in quote marks. 
